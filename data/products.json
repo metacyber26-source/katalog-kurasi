@@ -1,0 +1,41 @@
+[
+  {
+    "id": "prd-001",
+    "slug": "lampu-meja-jepit-minimalis",
+    "name": "Lampu Meja Jepit LED Minimalis",
+    "category": "pencahayaan-kerja",
+    "summary": "Lampu baca model jepit untuk meja sempit yang butuh pencahayaan fokus tanpa memakan tempat.",
+    "priceRange": "Rp 75.000 - Rp 120.000",
+    "lastUpdated": "2026-12",
+    "image": "/images/lampu-meja-jepit.webp",
+    "imageAlt": "Lampu meja jepit LED minimalis terpasang di tepi meja kayu",
+    "affiliateUrl": "https://contoh-tautan-afiliasi.id/produk-001",
+    "bestFor": [
+      "Meja kerja kecil di kamar atau kos",
+      "Aktivitas baca atau kerja malam tanpa mengganggu seisi ruangan"
+    ],
+    "notIdealFor": [
+      "Pengguna yang butuh penerangan satu ruangan penuh"
+    ],
+    "pros": [
+      "Hemat ruang karena dijepit di pinggir meja",
+      "Arah leher lampu fleksibel dan mudah diatur"
+    ],
+    "cons": [
+      "Kurang kokoh jika dijepit di tepi meja yang terlalu tebal atau licin"
+    ],
+    "specs": [
+      { "label": "Tipe Pemasangan", "value": "Jepit (clamp)" },
+      { "label": "Sumber Daya", "value": "USB" }
+    ],
+    "practicalNote": "Pastikan ketebalan tepi meja sesuai bukaan penjepit sebelum membeli.",
+    "faq": [
+      {
+        "q": "Apakah harus selalu dicolok ke listrik?",
+        "a": "Ya untuk model bertenaga USB langsung, atau bisa dihubungkan ke power bank saat dibutuhkan."
+      }
+    ],
+    "alternatives": ["lampu-monitor-bar-hemat-ruang", "lampu-meja-lipat-portable"],
+    "featured": true
+  }
+]
