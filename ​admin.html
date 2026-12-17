@@ -515,6 +515,94 @@
       URL.revokeObjectURL(url);
       statusMsg.textContent = 'File products.json siap diunduh.';
     });
+
+    const previewCardBox = document.getElementById('previewCardBox');
+    const previewDetailBox = document.getElementById('previewDetailBox');
+    const productForm = document.getElementById('productForm');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderLivePreview() {
+      const item = buildProductObject();
+      const catLabel = escapeHtml((item.category || 'kategori').replace(/-/g, ' '));
+      const nameLabel = escapeHtml(item.name || 'Nama Produk');
+      const summaryLabel = escapeHtml(item.summary || 'Ringkasan singkat produk akan tampil di sini.');
+      const priceLabel = escapeHtml(item.priceRange || 'Rp -');
+      const updatedLabel = escapeHtml(item.lastUpdated || '-');
+      const urlLabel = escapeHtml(item.affiliateUrl || '#');
+
+      const renderList = (arr) => arr.length
+        ? `<ul>${arr.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`
+        : '<p class="pv-summary">-</p>';
+
+      previewCardBox.innerHTML = `
+        <article class="pv-card">
+          <span class="pv-badge">${catLabel}</span>
+          <h3>${nameLabel}</h3>
+          <p class="pv-summary">${summaryLabel}</p>
+          <p class="pv-price">${priceLabel}</p>
+          <div class="pv-actions">
+            <span class="pv-btn-secondary">Baca Ulasan</span>
+            <a class="pv-btn-primary" href="${urlLabel}" target="_blank" rel="noopener noreferrer">Cek Harga</a>
+          </div>
+        </article>
+      `;
+
+      const specsHtml = item.specs.length
+        ? `<ul>${item.specs.map(s => `<li><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.value)}</li>`).join('')}</ul>`
+        : '<p class="pv-summary">-</p>';
+
+      const faqHtml = item.faq.length
+        ? item.faq.map(f => `<p><strong>${escapeHtml(f.q)}</strong><br/><span class="pv-summary">${escapeHtml(f.a)}</span></p>`).join('')
+        : '<p class="pv-summary">-</p>';
+
+      previewDetailBox.innerHTML = `
+        <article class="pv-detail">
+          <span class="pv-badge">${catLabel}</span>
+          <h3>${nameLabel}</h3>
+          <p class="pv-summary">${summaryLabel}</p>
+          <p class="pv-price">Kisaran harga: ${priceLabel} <small>(diperbarui ${updatedLabel})</small></p>
+          <h4>Cocok untuk Siapa?</h4>
+          <p><strong>Ideal untuk:</strong></p>
+          ${renderList(item.bestFor)}
+          <p><strong>Kurang cocok untuk:</strong></p>
+          ${renderList(item.notIdealFor)}
+          <h4>Kelebihan &amp; Kekurangan</h4>
+          <p><strong>Kelebihan:</strong></p>
+          ${renderList(item.pros)}
+          <p><strong>Kekurangan:</strong></p>
+          ${renderList(item.cons)}
+          <h4>Detail &amp; Catatan Pemakaian</h4>
+          ${specsHtml}
+          <p class="pv-summary"><em>Catatan praktis: ${escapeHtml(item.practicalNote || '-')}</em></p>
+          <h4>Pertanyaan Umum</h4>
+          ${faqHtml}
+        </article>
+      `;
+    }
+
+    document.querySelectorAll('.preview-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preview-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isCard = btn.dataset.tab === 'card';
+        previewCardBox.classList.toggle('pv-hidden', !isCard);
+        previewDetailBox.classList.toggle('pv-hidden', isCard);
+      });
+    });
+
+    productForm.addEventListener('input', renderLivePreview);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      setTimeout(renderLivePreview, 0);
+    });
+    renderLivePreview();
   </script>
+
 </body>
 </html>
