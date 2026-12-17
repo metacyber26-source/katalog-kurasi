@@ -113,7 +113,76 @@
       color: #0f766e;
       min-height: 1.25rem;
     }
+
+    .preview-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .preview-tab {
+      background: var(--secondary);
+      color: var(--text);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preview-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .preview-stage {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+
+    .pv-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem;
+      max-width: 360px;
+    }
+
+    .pv-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .pv-card h3, .pv-detail h3 { margin: 0.5rem 0 0.35rem; font-size: 1.15rem; }
+    .pv-summary { color: #475569; font-size: 0.9rem; margin: 0.35rem 0; }
+    .pv-price { font-weight: 700; margin: 0.6rem 0; font-size: 0.95rem; }
+    .pv-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .pv-btn-primary, .pv-btn-secondary {
+      display: inline-block;
+      text-align: center;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      flex: 1;
+    }
+    .pv-btn-primary { background: #0f172a; color: #fff; }
+    .pv-btn-secondary { background: #f1f5f9; color: #0f172a; }
+    .pv-detail { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; }
+    .pv-detail h4 { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; }
+    .pv-detail ul { margin: 0.25rem 0 0.5rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .pv-hidden { display: none; }
   </style>
+
 </head>
 <body>
   <div class="wrap">
