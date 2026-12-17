@@ -308,7 +308,21 @@
     </form>
 
     <div class="box">
+      <h2>Preview Langsung (Kartu &amp; Detail)</h2>
+      <p class="hint">Tampilan ini otomatis berubah saat kamu mengetik di form di atas.</p>
+      <div class="preview-tabs">
+        <button type="button" class="preview-tab active" data-tab="card">Pratinjau Kartu</button>
+        <button type="button" class="preview-tab" data-tab="detail">Pratinjau Halaman Detail</button>
+      </div>
+      <div class="preview-stage">
+        <div id="previewCardBox"></div>
+        <div id="previewDetailBox" class="pv-hidden"></div>
+      </div>
+    </div>
+
+    <div class="box">
       <h2>4. Hasil Objek JSON Produk</h2>
+
       <p class="hint">Salin objek ini dan tempelkan di dalam array <code>[ ... ]</code> pada <code>data/products.json</code>.</p>
       <textarea id="itemJsonOutput" class="code-area" readonly></textarea>
       <div class="actions">
