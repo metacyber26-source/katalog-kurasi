@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Input Produk | Generator JSON</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f172a;
+      --secondary: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+    .hint { color: var(--muted); font-size: 0.88rem; margin-top: 0; }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .field { margin-bottom: 0.85rem; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+    textarea.code-area {
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 600px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+    .check-inline input { width: auto; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    button {
+      padding: 0.65rem 0.95rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: var(--text); }
+
+    .status {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f766e;
+      min-height: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Dashboard Input Produk</h1>
+    <p class="hint">Isi form di bawah untuk membuat objek JSON siap tempel ke <code>data/products.json</code> atau diunduh sekaligus.</p>
+
+    <form id="productForm" class="box">
+      <h2>1. Data Utama Produk</h2>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="id">ID Produk</label>
+          <input type="text" id="id" value="prd-002" required />
+        </div>
+        <div class="field">
+          <label for="category">Kategori (slug)</label>
+          <input type="text" id="category" placeholder="contoh: pencahayaan-kerja" required />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="name">Nama Produk</label>
+          <input type="text" id="name" placeholder="contoh: Lampu Meja Lipat Portable" required />
+        </div>
+        <div class="field">
+          <label for="slug">Slug URL (otomatis)</label>
+          <input type="text" id="slug" placeholder="lampu-meja-lipat-portable" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="summary">Ringkasan Singkat (1–2 kalimat)</label>
+        <textarea id="summary" placeholder="Jelaskan fungsi utama produk dan masalah yang dibantu..."></textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="priceRange">Kisaran Harga</label>
+          <input type="text" id="priceRange" placeholder="contoh: Rp 85.000 - Rp 130.000" />
+        </div>
+        <div class="field">
+          <label for="lastUpdated">Tanggal Update (YYYY-MM)</label>
+          <input type="text" id="lastUpdated" value="2026-12" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="affiliateUrl">Tautan Afiliasi</label>
+        <input type="url" id="affiliateUrl" placeholder="https://..." required />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="image">Path / URL Gambar</label>
+          <input type="text" id="image" value="/images/produk-baru.webp" />
+        </div>
+        <div class="field">
+          <label for="imageAlt">Alt Text Gambar</label>
+          <input type="text" id="imageAlt" placeholder="Deskripsi singkat gambar produk" />
+        </div>
+      </div>
+
+      <h2>2. Detail Kecocokan, Kelebihan &amp; Kekurangan</h2>
+      <p class="hint">Tulis 1 poin per baris.</p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="bestFor">Cocok Untuk (bestFor)</label>
+          <textarea id="bestFor" placeholder="Meja kerja sempit&#10;Pengguna mobile / sering pindah tempat"></textarea>
+        </div>
+        <div class="field">
+          <label for="notIdealFor">Kurang Cocok Untuk (notIdealFor)</label>
+          <textarea id="notIdealFor" placeholder="Kebutuhan penerangan ruangan besar"></textarea>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="pros">Kelebihan (pros)</label>
+          <textarea id="pros" placeholder="Ringan dan mudah dilipat&#10;Harga terjangkau"></textarea>
+        </div>
+        <div class="field">
+          <label for="cons">Kekurangan (cons)</label>
+          <textarea id="cons" placeholder="Kapasitas baterai terbatas"></textarea>
+        </div>
+      </div>
+
+      <h2>3. Spesifikasi, Catatan &amp; FAQ</h2>
+
+      <div class="field">
+        <label for="specs">Spesifikasi (1 baris = Label: Nilai)</label>
+        <textarea id="specs" placeholder="Daya: 5W&#10;Pengisian: USB Type-C"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="practicalNote">Catatan Praktis Pemakaian</label>
+        <input type="text" id="practicalNote" placeholder="Contoh: Isi daya penuh sebelum dipakai tanpa kabel." />
+      </div>
+
+      <div class="field">
+        <label for="faq">FAQ Singkat (1 baris = Pertanyaan | Jawaban)</label>
+        <textarea id="faq" placeholder="Apakah bisa dipakai sambil dicas? | Bisa, selama menggunakan adaptor yang sesuai."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="alternatives">Slug Alternatif (pisahkan dengan koma)</label>
+        <input type="text" id="alternatives" placeholder="lampu-meja-jepit-minimalis, lampu-monitor-bar-hemat-ruang" />
+      </div>
+
+      <div class="field">
+        <label class="check-inline">
+          <input type="checkbox" id="featured" />
+          Tandai sebagai produk unggulan (featured)
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Generate JSON Item</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Reset Form</button>
+      </div>
+      <div id="statusMsg" class="status"></div>
+    </form>
+
+    <div class="box">
+      <h2>4. Hasil Objek JSON Produk</h2>
+      <p class="hint">Salin objek ini dan tempelkan di dalam array <code>[ ... ]</code> pada <code>data/products.json</code>.</p>
+      <textarea id="itemJsonOutput" class="code-area" readonly></textarea>
+      <div class="actions">
+        <button type="button" id="copyItemBtn" class="btn-primary">Salin JSON Item</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>5. Gabungkan dengan JSON Lama &amp; Unduh <code>products.json</code></h2>
+      <p class="hint">Opsional: tempel isi <code>data/products.json</code> lama di bawah, klik <strong>Tambahkan ke Array</strong>, lalu unduh file lengkapnya.</p>
+      <textarea id="fullArrayOutput" class="code-area" placeholder="[&#10;  ...&#10;]"></textarea>
+      <div class="actions">
+        <button type="button" id="appendToArrayBtn" class="btn-primary">Tambahkan ke Array</button>
+        <button type="button" id="downloadJsonBtn" class="btn-secondary">Unduh products.json</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById('name');
+    const slugInput = document.getElementById('slug');
+    const statusMsg = document.getElementById('statusMsg');
+    const itemJsonOutput = document.getElementById('itemJsonOutput');
+    const fullArrayOutput = document.getElementById('fullArrayOutput');
+
+    let slugEditedManually = false;
+
+    function toSlug(text) {
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    nameInput.addEventListener('input', () => {
+      if (!slugEditedManually) {
+        slugInput.value = toSlug(nameInput.value);
+      }
+    });
+
+    slugInput.addEventListener('input', () => {
+      slugEditedManually = slugInput.value.trim().length > 0;
+    });
+
+    function linesToArray(id) {
+      return document.getElementById(id).value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean);
+    }
+
+    function parseSpecs(raw) {
+      return raw
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const idx = line.indexOf(':');
+          if (idx === -1) return { label: 'Info', value: line };
+          return {
+            label: line.slice(0, idx).trim(),
+            value: line.slice(idx + 1).trim()
+          };
+        });
+    }
+
+    function parseFaq(raw) {
+      return raw
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split('|');
+          return {
+            q: (parts[0] || '').trim(),
+            a: (parts.slice(1).join('|') || '').trim()
+          };
+        })
+        .filter(item => item.q && item.a);
+    }
+
+    function buildProductObject() {
+      const alternatives = document.getElementById('alternatives').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      return {
+        id: document.getElementById('id').value.trim(),
+        slug: toSlug(slugInput.value || nameInput.value),
+        name: nameInput.value.trim(),
+        category: toSlug(document.getElementById('category').value),
+        summary: document.getElementById('summary').value.trim(),
+        priceRange: document.getElementById('priceRange').value.trim(),
+        lastUpdated: document.getElementById('lastUpdated').value.trim(),
+        image: document.getElementById('image').value.trim(),
+        imageAlt: document.getElementById('imageAlt').value.trim(),
+        affiliateUrl: document.getElementById('affiliateUrl').value.trim(),
+        bestFor: linesToArray('bestFor'),
+        notIdealFor: linesToArray('notIdealFor'),
+        pros: linesToArray('pros'),
+        cons: linesToArray('cons'),
+        specs: parseSpecs(document.getElementById('specs').value),
+        practicalNote: document.getElementById('practicalNote').value.trim(),
+        faq: parseFaq(document.getElementById('faq').value),
+        alternatives,
+        featured: document.getElementById('featured').checked
+      };
+    }
+
+    document.getElementById('productForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const obj = buildProductObject();
+      itemJsonOutput.value = JSON.stringify(obj, null, 2);
+      statusMsg.textContent = 'Objek JSON berhasil dibuat.';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('productForm').reset();
+      slugEditedManually = false;
+      itemJsonOutput.value = '';
+      statusMsg.textContent = 'Form direset.';
+    });
+
+    document.getElementById('copyItemBtn').addEventListener('click', async () => {
+      if (!itemJsonOutput.value.trim()) {
+        statusMsg.textContent = 'Generate JSON item terlebih dahulu.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(itemJsonOutput.value);
+        statusMsg.textContent = 'JSON item disalin ke clipboard.';
+      } catch {
+        itemJsonOutput.select();
+        document.execCommand('copy');
+        statusMsg.textContent = 'JSON item dipilih/disalin.';
+      }
+    });
+
+    document.getElementById('appendToArrayBtn').addEventListener('click', () => {
+      const newObj = buildProductObject();
+      if (!newObj.name || !newObj.slug) {
+        statusMsg.textContent = 'Isi minimal Nama Produk sebelum menambahkan ke array.';
+        return;
+      }
+
+      let currentArr = [];
+      const rawExisting = fullArrayOutput.value.trim();
+
+      if (rawExisting) {
+        try {
+          const parsed = JSON.parse(rawExisting);
+          if (!Array.isArray(parsed)) {
+            statusMsg.textContent = 'Format data lama harus berupa array JSON [ ... ].';
+            return;
+          }
+          currentArr = parsed;
+        } catch {
+          statusMsg.textContent = 'JSON lama tidak valid—periksa tanda koma atau kurung.';
+          return;
+        }
+      }
+
+      const existingIdx = currentArr.findIndex(item => item.slug === newObj.slug || item.id === newObj.id);
+      if (existingIdx >= 0) {
+        currentArr[existingIdx] = newObj;
+        statusMsg.textContent = `Item dengan slug/id "${newObj.slug}" diperbarui di array.`;
+      } else {
+        currentArr.push(newObj);
+        statusMsg.textContent = `Item "${newObj.name}" ditambahkan ke array.`;
+      }
+
+      fullArrayOutput.value = JSON.stringify(currentArr, null, 2);
+    });
+
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const content = fullArrayOutput.value.trim() || (itemJsonOutput.value.trim() ? `[${itemJsonOutput.value.trim()}]` : '');
+      if (!content) {
+        statusMsg.textContent = 'Belum ada data JSON untuk diunduh.';
+        return;
+      }
+      const blob = new Blob([content + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'products.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      statusMsg.textContent = 'File products.json siap diunduh.';
+    });
+  </script>
+</body>
+</html>
