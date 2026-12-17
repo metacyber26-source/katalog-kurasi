@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Produk | Pilihan Harian</title>
+  <meta name="description" content="Ulasan singkat kelebihan, kekurangan, dan kecocokan produk." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">← Kembali ke Katalog</a>
+    </nav>
+  </header>
+
+  <main class="container" id="detailContainer">
+    <p>Memuat detail produk...</p>
+  </main>
+
+  <footer class="container footer">
+    <p>Catatan: Tautan produk pada halaman ini merupakan tautan afiliasi tanpa biaya tambahan bagi pembeli.</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+    const container = document.getElementById('detailContainer');
+
+    fetch('data/products.json')
+      .then(res => res.json())
+      .then(products => {
+        const item = products.find(p => p.slug === slug);
+        if (!item) {
+          container.innerHTML = '<h1>Produk tidak ditemukan</h1><p><a href="index.html">Kembali ke katalog</a></p>';
+          return;
+        }
+
+        // Update metadata halaman untuk SEO dasar
+        document.title = `${item.name} - Kelebihan, Kekurangan & Kecocokan | Pilihan Harian`;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', item.summary);
+
+        const renderList = (arr) => arr && arr.length
+          ? `<ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>`
+          : '<p>-</p>';
+
+        const specsHtml = item.specs && item.specs.length
+          ? `<ul>${item.specs.map(s => `<li><strong>${s.label}:</strong> ${s.value}</li>`).join('')}</ul>`
+          : '';
+
+        const faqHtml = item.faq && item.faq.length
+          ? item.faq.map(f => `<div class="faq-item"><h3>${f.q}</h3><p>${f.a}</p></div>`).join('')
+          : '';
+
+        container.innerHTML = `
+          <article class="detail-card">
+            <span class="badge">${item.category.replace(/-/g, ' ')}</span>
+            <h1>${item.name}</h1>
+            <p class="summary">${item.summary}</p>
+            <p class="price">Kisaran harga: ${item.priceRange} <small>(diperbarui ${item.lastUpdated})</small></p>
+            <a class="btn-primary btn-block" href="${item.affiliateUrl}" target="_blank" rel="noopener noreferrer sponsored">
+              Lihat Detail &amp; Harga Terbaru di Toko
+            </a>
+
+            <section>
+              <h2>Cocok untuk Siapa?</h2>
+              <p><strong>Ideal untuk:</strong></p>
+              ${renderList(item.bestFor)}
+              <p><strong>Kurang cocok untuk:</strong></p>
+              ${renderList(item.notIdealFor)}
+            </section>
+
+            <section>
+              <h2>Kelebihan &amp; Kekurangan</h2>
+              <p><strong>Kelebihan:</strong></p>
+              ${renderList(item.pros)}
+              <p><strong>Kekurangan:</strong></p>
+              ${renderList(item.cons)}
+            </section>
+
+            <section>
+              <h2>Detail &amp; Catatan Pemakaian</h2>
+              ${specsHtml}
+              <p><em>Catatan praktis: ${item.practicalNote}</em></p>
+            </section>
+
+            ${faqHtml ? `<section><h2>Pertanyaan Umum</h2>${faqHtml}</section>` : ''}
+          </article>
+        `;
+      })
+      .catch(() => {
+        container.innerHTML = '<p>Gagal memuat detail produk.</p>';
+      });
+  </script>
+</body>
+</html>
