@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Pilihan Harian - Rekomendasi Terkurasi</title>
+  <meta name="description" content="Katalog rekomendasi produk fungsional harian lengkap dengan kelebihan, kekurangan, dan kisaran harga." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Pilihan Harian</h1>
+    <p class="subtitle">Kurasi barang fungsional beserta kelebihan, kekurangan, dan catatan pakainya.</p>
+    <input type="search" id="searchInput" placeholder="Cari produk atau kebutuhan..." aria-label="Cari produk" />
+  </header>
+
+  <main class="container">
+    <div id="productGrid" class="grid">
+      <p>Memuat katalog...</p>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>Catatan: Beberapa tautan merupakan tautan afiliasi. Komisi dapat diperoleh tanpa biaya tambahan bagi pembeli.</p>
+  </footer>
+
+  <script>
+    let allProducts = [];
+
+    function renderProducts(items) {
+      const grid = document.getElementById('productGrid');
+      if (!items.length) {
+        grid.innerHTML = '<p>Produk tidak ditemukan.</p>';
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="card">
+          <div class="card-body">
+            <span class="badge">${item.category.replace(/-/g, ' ')}</span>
+            <h2><a href="detail.html?slug=${encodeURIComponent(item.slug)}">${item.name}</a></h2>
+            <p class="summary">${item.summary}</p>
+            <p class="price">${item.priceRange}</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="detail.html?slug=${encodeURIComponent(item.slug)}">Baca Ulasan</a>
+            <a class="btn-primary" href="${item.affiliateUrl}" target="_blank" rel="noopener noreferrer sponsored">Cek Harga</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    fetch('data/products.json')
+      .then(res => res.json())
+      .then(data => {
+        allProducts = data;
+        renderProducts(allProducts);
+      })
+      .catch(() => {
+        document.getElementById('productGrid').innerHTML = '<p>Gagal memuat data produk.</p>';
+      });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = allProducts.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      );
+      renderProducts(filtered);
+    });
+  </script>
+</body>
+</html>
