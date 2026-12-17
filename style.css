@@ -1,0 +1,91 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #0f172a;
+  --primary-text: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+h2 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+h3 { font-size: 1rem; margin: 0.75rem 0 0.25rem; }
+.subtitle { color: var(--muted); margin-top: 0; }
+
+input[type="search"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.card, .detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.card { display: flex; flex-direction: column; justify-content: space-between; }
+.card h2 { margin-top: 0.4rem; }
+.card h2 a { color: var(--text); text-decoration: none; }
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: #f1f5f9;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.summary { color: var(--muted); font-size: 0.95rem; }
+.price { font-weight: 700; margin: 0.75rem 0; }
+
+.card-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  text-align: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.btn-primary { background: var(--primary); color: var(--primary-text); }
+.btn-secondary { background: #f1f5f9; color: var(--text); }
+.btn-block { display: block; width: 100%; margin: 1rem 0; }
+
+.breadcrumb a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.footer { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; border-top: 1px solid var(--border); }
